@@ -5,11 +5,12 @@ from langchain_core.messages import AIMessage
 from config_manager import ServedConfig
 
 
-def served(key, model="claude-haiku-5-5", custom=None, tools=None, variation_key=None):
+def served(key, model="claude-haiku-5-5", custom=None, parameters=None, tools=None, variation_key=None):
     """A config as LaunchDarkly would serve it, or a local fallback when variation_key is None."""
     tool_list = tools or []
+    merged_params = {"tools": tool_list, **(parameters or {})}
     config = {
-        "model": {"name": model, "custom": custom or {}, "parameters": {"tools": tool_list}},
+        "model": {"name": model, "custom": custom or {}, "parameters": merged_params},
         "provider": {"name": "Anthropic"},
         "instructions": f"You are the {key}.",
         "tools": {
