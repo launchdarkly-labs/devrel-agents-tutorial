@@ -41,9 +41,11 @@ def test_part_3_variation_sends_max_tool_calls(monkeypatch):
 
     assert tutorial_3.Tutorial3VariationBootstrap().create_premium_model_variations()
 
+    other_paid = manifest_variation("support-agent", "other-paid")
     payload = sent[0]
     assert payload["modelConfigKey"] == "Anthropic.claude-opus-5-5"
-    assert payload["model"] == {"custom": {"max_tool_calls": 10}}
+    assert payload["model"] == {"custom": other_paid["customParameters"]}
+    assert payload["instructions"] == other_paid["instructions"]
     assert "max_tool_calls" not in payload
 
 

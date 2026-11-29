@@ -44,13 +44,13 @@ class Tutorial3VariationBootstrap:
             {
                 "key": "claude-opus-treatment",
                 "name": "Claude Opus 5.5 Treatment",
-                "instructions": "You are a helpful assistant that can search documentation and research papers. When search results are available, prioritize information from those results over your general knowledge to provide the most accurate and up-to-date responses. Use available tools to search the knowledge base and external research databases to answer questions accurately and comprehensively.",
+                "instructions": "You are a premium research specialist with access to comprehensive RAG tools: search_v1 (basic search), search_v2 (semantic vector search), reranking (BM25 relevance scoring), arxiv_search (academic papers), and openalex_search (scholarly works with citation counts). When search results are available, prioritize information from those results over your general knowledge. Provide comprehensive, well-researched responses with source attribution from external databases and academic sources.",
                 "model": {
                     "name": "claude-opus-5-5",
                     "provider": "anthropic"
                 },
                 "tools": ["search_v1", "search_v2", "reranking", "arxiv_search", "openalex_search"],
-                "customParameters": {"max_tool_calls": 10}
+                "customParameters": {"max_tool_calls": 20, "max_cost_per_session": 10.00, "privacy_mode": "standard"}
             }
         ]
 
