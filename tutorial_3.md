@@ -1,6 +1,6 @@
 # Prove LangGraph agent ROI with LaunchDarkly A/B experiments
 
-> Read the published version on [LaunchDarkly Docs](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi). _Updated November 2026._
+> Read the published version on [LaunchDarkly Docs](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi). _Updated December 2026._
 
 ## Overview
 
@@ -26,8 +26,8 @@ If you choose to complete the full tutorial, you need the following prerequisite
 - An active LaunchDarkly project, set up according to the following tutorials:
     - [Build a LangGraph multi-agent system in 20 minutes with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/agents-langgraph?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi)
     - [Target LangGraph agents and MCP tools with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi)
-- Accounts and API keys configured in `.env` from Parts 1 and 2:
-    - **LaunchDarkly**: [sign up for a free LaunchDarkly account](https://app.launchdarkly.com/signup?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) and [create a Writer API access token](https://launchdarkly.com/docs/home/account/api-create?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) (`LD_SDK_KEY` and `LD_API_KEY`)
+- Accounts, MCP connection, and API keys configured from Parts 1 and 2:
+    - **LaunchDarkly**: Your `multi-agent-chatbot` project and `LD_SDK_KEY` in `.env` from Part 1, plus the **[LaunchDarkly hosted MCP server](https://mcp.launchdarkly.com/mcp)** connected via OAuth in your coding assistant from [Part 2](tutorial_2.md)
     - **OpenAI**: [create an API key at platform.openai.com/api-keys](https://platform.openai.com/api-keys) (`OPENAI_API_KEY`)
     - **Anthropic**: [create an API key at console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys) (`ANTHROPIC_API_KEY`)
     - **Mistral**: [create a free API key at console.mistral.ai](https://console.mistral.ai/) (`MISTRAL_API_KEY`, used by the `Strict Security` treatment)
@@ -35,29 +35,17 @@ If you choose to complete the full tutorial, you need the following prerequisite
 
 ### Agent costs
 
-The agent costs associated with the experiment may cost anywhere from \$5 to \$35. The default walk-through uses Claude Opus 5.5 (premium model) for testing. To reduce costs while still learning the experimentation patterns, you can modify `bootstrap/tutorial_3_experiment_variations.py` in your cloned repository to test with the free Mistral model instead.
+The agent costs associated with the experiment may cost anywhere from \$5 to \$35. The default walk-through uses Claude Opus 5.5 (premium model) for testing. To reduce costs while still learning the experimentation patterns, swap `Anthropic.claude-opus-5-5` (`claude-opus-5-5`) for the free Mistral model when creating the `claude-opus-treatment` variation in Step 2:
 
-To reduce costs, change the following in the `create_premium_model_variations` function:
+```text
+# Default (premium model):
+modelConfigKey: Anthropic.claude-opus-5-5
+modelName: claude-opus-5-5
 
-<CodeBlocks>
-<CodeBlock title="model options">
-
-```python
-# Original (expensive):
-"model": {
-    "name": "claude-opus-5-5",
-    "provider": "Anthropic"
-}
-
-# Change to (free Mistral):
-"model": {
-    "name": "mistral-small-latest",
-    "provider": "Mistral"
-}
+# Low-cost alternative (free Mistral Experiment tier):
+modelConfigKey: Mistral.mistral-small-latest
+modelName: mistral-small-latest
 ```
-
-</CodeBlock>
-</CodeBlocks>
 
 This reduces the experiment cost by about \$20. You will still have costs from the control group using GPT-6.2 Sol and other agents in the system.
 
@@ -117,24 +105,21 @@ Here is an overview of the second experiment:
 
 This section explains how to configure the metrics needed for your two experiments.
 
-Navigate to **Metrics** in LaunchDarkly and [create three custom metrics](https://launchdarkly.com/docs/home/metrics/create-metrics?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi):
+Navigate to **Metrics** in LaunchDarkly and [create two custom metrics](https://launchdarkly.com/docs/home/metrics/create-metrics?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi):
 
 <table class="fern-table">
   <tr>
     <th></th>
     <th>Metric 1</th>
     <th>Metric 2</th>
-    <th>Metric 3</th>
   </tr>
   <tr>
     <th>Event key</th>
     <td>`$ld:ai:duration:total`</td>
     <td>`$ld:ai:tokens:total`</td>
-    <td>`ai_cost_per_request`</td>
   </tr>
   <tr>
     <th>Measurement</th>
-    <td>Value/size</td>
     <td>Value/size</td>
     <td>Value/size</td>
   </tr>
@@ -142,25 +127,21 @@ Navigate to **Metrics** in LaunchDarkly and [create three custom metrics](https:
     <th>Aggregation</th>
     <td>Sum</td>
     <td>Sum</td>
-    <td>Sum</td>
   </tr>
   <tr>
     <th>Definition</th>
     <td>P95, lower is better</td>
-    <td>Average, lower is better</td>
     <td>Average, lower is better</td>
   </tr>
   <tr>
     <th>Metric name</th>
     <td>p95_total_user_latency</td>
     <td>average_total_user_tokens</td>
-    <td>ai_cost_per_request</td>
   </tr>
   <tr>
     <th>What it measures</th>
     <td>Response speed</td>
     <td>Token usage</td>
-    <td>Dollar cost</td>
   </tr>
 </table>
 
@@ -186,58 +167,53 @@ Here is the detailed setup for the total tokens metric:
 
 </Accordion>
 
-<Accordion title="Click to expand the cost per request metric setup">
-
-Here is the detailed setup for the cost per request metric:
-
-<Frame caption="Cost configuration.">
-  ![Cost](screenshots/cost.png)
-</Frame>
-
-</Accordion>
-
-In addition to the above custom metrics, you will also use these [built-in metrics](https://launchdarkly.com/docs/home/metrics/autogen/ai?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi):
+In addition to the two custom metrics above, you will use these three [built-in metrics](https://launchdarkly.com/docs/home/metrics/autogen/ai?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi):
 
 <table class="fern-table">
   <tr>
-    <th>Event key</th>
-    <td>Built-in</td>
-    <td>Built-in</td>
+    <th>Metric key</th>
+    <td>`ld_autogen__ai-positive-feedback-rate`</td>
+    <td>`ld_autogen__ai-negative-feedback-rate`</td>
+    <td>`ld_autogen__ai-cost`</td>
   </tr>
   <tr>
     <th>Name</th>
-    <th>Positive feedback</th>
-    <th>Negative feedback</th>
+    <th>Positive feedback rate</th>
+    <th>Negative feedback rate</th>
+    <th>AI Cost</th>
   </tr>
   <tr>
     <th>Type</th>
-    <td>Rate</td>
-    <td>Rate</td>
+    <td>Percentage (`$ld:ai:feedback:user:positive`)</td>
+    <td>Percentage (`$ld:ai:feedback:user:negative`)</td>
+    <td>Average USD (`$ld:ai:cost:total`, lower is better)</td>
   </tr>
   <tr>
     <th>What it measures</th>
-    <td>Positive feedback rate</td>
+    <td>User satisfaction</td>
     <td>User complaints</td>
+    <td>Dollar spend per user</td>
   </tr>
 </table>
 
-The cost tracking is implemented in `utils/cost_calculator.py`, which calculates actual dollar costs using the formula `(input_tokens × input_price + output_tokens × output_price) / 1M`. The system has pre-configured pricing for each model from the LaunchDarkly model catalog: GPT-6.2 Sol at \$2/\$10 per million tokens, Claude Opus 5.5 at \$4/\$20, and Claude Haiku 5.5 at \$0.10/\$0.50. When a request completes, the cost is immediately calculated and sent to LaunchDarkly as a custom event, enabling direct cost-per-user analysis in your experiments.
+Built-in **`AI Cost`** (`$ld:ai:cost:total`) calculates dollar spend per user directly from each generation's input and output token counts reported by `execute_and_track` and the model pricing in the LaunchDarkly model catalog (for example, GPT-6.2 Sol at \$2/\$10 per million tokens, Claude Opus 5.5 at \$4/\$20, and Claude Haiku 5.5 at \$0.10/\$0.50). If you use a free-tier API key or negotiated enterprise pricing, you can configure custom per-token rates in **Agent management** > **Library**.
 
 ## Step 2: Create experiment variations
 
-Create the experiment variations using this bootstrap script:
+Use your coding assistant and the [LaunchDarkly hosted MCP server](https://launchdarkly.com/docs/home/getting-started/mcp-hosted?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) connected in Part 2 to add the `claude-opus-treatment` variation to `support-agent`:
 
-<CodeBlocks>
-<CodeBlock title="Bootstrap script">
-
-```bash
-uv run python bootstrap/tutorial_3_experiment_variations.py
+```text
+Use the LaunchDarkly MCP server to add a new variation to AI config `support-agent` in project `multi-agent-chatbot` (keep all existing variations and targeting rules unchanged, matching `other-paid` on tools, parameters, and instructions so the model is the single variable under test):
+- variationKey: `claude-opus-treatment`
+- variationName: `Claude Opus 5.5 Treatment`
+- modelConfigKey: `Anthropic.claude-opus-5-5`
+- modelName: `claude-opus-5-5`
+- tools (at version 1): `search_v1`, `search_v2`, `reranking`, `arxiv_search`, `openalex_search`
+- parameters: `{"max_tool_calls": 20, "max_cost_per_session": 10.00, "privacy_mode": "standard"}`
+- instructions: "You are a premium research specialist with access to comprehensive RAG tools: search_v1 (basic search), search_v2 (semantic vector search), reranking (BM25 relevance scoring), arxiv_search (academic papers), and openalex_search (scholarly works with citation counts). When search results are available, prioritize information from those results over your general knowledge. Provide comprehensive, well-researched responses with source attribution from external databases and academic sources."
 ```
 
- </CodeBlock>
-</CodeBlocks>
-
-This creates the `claude-opus-treatment` variation for the "Premium model value analysis" experiment. To verify the script worked correctly, open your `support-agent` config in LaunchDarkly. You should now see the `claude-opus-treatment` variation alongside your existing variations. The "Security agent analysis" experiment will use your existing `basic-security` and `strict-security` variations. Both experiments use the existing `other-paid` configuration as their control group.
+This creates the `claude-opus-treatment` variation for the "Premium model value analysis" experiment. To verify it was created, open your `support-agent` config in LaunchDarkly. You should see `claude-opus-treatment` alongside your existing variations. The "Security agent analysis" experiment uses your existing `basic-security` and `strict-security` variations, and both experiments run on the `other-paid` segment rule (`Rule 4`).
 
 ## Step 3: Configure the security agent experiment
 
@@ -252,7 +228,7 @@ Here is how to set up your experiment:
     - `Positive feedback rate`: Select first to set as **Primary**
     - `Negative feedback rate`
     - `p95_total_user_latency`
-    - `ai_cost_per_request`
+    - `AI Cost` (`ld_autogen__ai-cost`)
 - **Flag or AI config**: security-agent
 **Targeting rule:** Rule 4
     - This configures `If Context` > `is in Segment` then `Other Paid`
@@ -289,7 +265,7 @@ Here is how to set up your experiment:
     - `Negative feedback rate`
     - `p95_total_user_latency`
     - `average_total_user_tokens`
-    - `ai_cost_per_request`
+    - `AI Cost` (`ld_autogen__ai-cost`)
 - **Flag or AI config**: support-agent
 - **Targeting rule:** Rule 4
     - This configures `If Context` > `is in Segment` then `Other Paid`
@@ -438,7 +414,7 @@ Relevant performance information includes:
 
 ### Monitor results
 
-Refresh your LaunchDarkly experiment **Results** tabs to see data flowing in. Cost metrics appear as custom events alongside feedback and token metrics.
+Refresh your LaunchDarkly experiment **Results** tabs to see data flowing in. Cost, feedback, latency, and token metrics update automatically as generations complete.
 
 ## Interpreting your results
 
@@ -610,7 +586,7 @@ If you see requests taking exceptionally long, check the server logs for `HTTP/1
 
 ### **Cost metrics not appearing**
 
-If `ai_cost_per_request` events aren't showing in LaunchDarkly, first verify that `utils/cost_calculator.py` has pricing configured for your models. Cost is only tracked when requests complete successfully (not on timeout or error). The system flushes cost events to LaunchDarkly immediately after each request completion. To debug, look for `TOKENS:` and `COST CALCULATED:` messages in your API logs.
+If **`AI Cost`** (`ld_autogen__ai-cost`) isn't showing values in LaunchDarkly, verify that each variation's attached model has pricing configured in **Agent management** > **Library** and that requests completed successfully (Look for `TOKENS:` messages in your API logs). Built-in `AI Cost` (`$ld:ai:cost:total`) is computed automatically from token usage when generations succeed.
 
 ## Beyond this tutorial: Advanced AI Experimentation patterns
 

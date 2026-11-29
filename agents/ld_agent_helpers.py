@@ -12,7 +12,7 @@ from langchain_core.messages import HumanMessage
 from langchain_core.tools import StructuredTool
 from langgraph.prebuilt import ToolNode, create_react_agent
 from utils.logger import log_student
-from utils.bedrock_helpers import ensure_bedrock_inference_profile
+from utils.bedrock_helpers import ensure_bedrock_inference_profile, resolve_bedrock_client_region
 from langchain_aws import ChatBedrockConverse
 import boto3
 
@@ -45,19 +45,20 @@ _min_call_interval = 1.0  # 1 second between LLM calls
 
 def create_bedrock_chat_model(model_id: str, session: boto3.Session, region: str, **kwargs):
     """
-    Create ChatBedrockConverse model with auto-correction.
+    Create ChatBedrockConverse model with auto-correction and per-variation region routing.
 
-    Auto-corrects direct model IDs to inference profiles.
-    Region from BEDROCK_INFERENCE_REGION env var or AWS_REGION.
+    Auto-corrects direct model IDs to inference profiles and aligns the bedrock-runtime
+    regional endpoint with regional inference profile prefixes (e.g. eu.* -> eu-central-1).
     """
     corrected_model_id = ensure_bedrock_inference_profile(model_id, region)
+    client_region = resolve_bedrock_client_region(corrected_model_id, region)
 
-    log_student(f"BEDROCK: Creating model {corrected_model_id} in region {region}")
+    log_student(f"BEDROCK: Creating model {corrected_model_id} in region {client_region}")
 
     model = ChatBedrockConverse(
-        client=session.client(service_name='bedrock-runtime', region_name=region),
+        client=session.client(service_name='bedrock-runtime', region_name=client_region),
         model_id=corrected_model_id,
-        region_name=region,
+        region_name=client_region,
         **kwargs
     )
 
