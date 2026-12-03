@@ -303,6 +303,12 @@ Complexity guide:
 
         total_duration = time.time() - start_time
         
+        # Flush buffered LaunchDarkly SDK events immediately after batch completes
+        try:
+            requests.post(f"{self.api_base_url}/admin/flush", timeout=10)
+        except Exception:
+            pass
+
         # Summary
         print()
         print("=" * 70)

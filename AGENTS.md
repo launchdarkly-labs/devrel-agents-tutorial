@@ -9,14 +9,14 @@ Companion code for the LaunchDarkly tutorial series *Chaos to Clarity: Defensibl
 - API: `uv run uvicorn api.main:app --reload --port 8000`. Smoke check: `curl localhost:8000/health`, then POST `/chat`.
 - UI: `uv run streamlit run ui/chat_interface.py --server.port 8501`.
 - Embeddings: `uv run python initialize_embeddings.py --force`. `data/vector_store/` is committed so CI never calls OpenAI; rebuild and commit it only when `kb/` changes.
-- LaunchDarkly bootstrap: `uv run python bootstrap/create_configs.py` (needs `LD_API_KEY`). Initial setup only. Afterwards LaunchDarkly is the source of truth and `bootstrap/ai_config_manifest.yaml` stays as-is.
+- LaunchDarkly configuration: Part 1 creates the initial project, tools, and AI configs in the LaunchDarkly UI; Parts 2 and 3 provision segments, variations, targeting rules, and experiment arms through the LaunchDarkly hosted MCP server (`https://mcp.launchdarkly.com/mcp`) using `configs/ai_config_manifest.yaml` as the variation reference.
 - Lint: `uv run ruff check <files you touched>`. The codebase carries a pre-existing ruff baseline (dozens of findings); fix only what your change introduces so PR diffs stay reviewable.
 
 ## Verification
 
 Unit tests live in `tests/` and run offline without LaunchDarkly or LLM credentials:
 
-- Unit tests: `uv run pytest` (covers fallback config loading, tracking attribution, Bedrock inference-profile resolution, security boundary isolation, tool-call caps, and bootstrap payloads).
+- Unit tests: `uv run pytest` (covers fallback config loading, tracking attribution, Bedrock inference-profile resolution, security boundary isolation, tool-call caps, and manifest/tool schemas).
 
 End-to-end verification:
 
@@ -46,4 +46,4 @@ Tutorial readers create these by hand in the LaunchDarkly UI, so the same string
 
 ## Bedrock
 
-Model IDs in LaunchDarkly should be inference-profile IDs with a region prefix (`us.anthropic.claude-...`). `utils/bedrock_helpers.py` auto-prefixes bare IDs using `BEDROCK_INFERENCE_REGION`, then `AWS_REGION`, then `us`; keep that behaviour when touching model resolution. `AccessDeniedException` usually means the account in `AWS_PROFILE` differs from the one named in the error message.
+Model IDs in LaunchDarkly should use regional inference-profile IDs (`us.anthropic.claude-...`, `eu.anthropic.claude-...`, or `global.anthropic.claude-...`). `utils/bedrock_helpers.py` routes each variation's `bedrock-runtime` client to the matching AWS geographic partition (`eu-central-1` for `eu.*`, `us-east-1` for `us.*`) and prefixes bare model IDs from `AWS_REGION` when needed. `AccessDeniedException` usually means the account in `AWS_PROFILE` differs from the one named in the error message.

@@ -196,20 +196,9 @@ claude-haiku-5-5              → us.anthropic.claude-haiku-5-5
 anthropic.claude-sonnet-5-5   → us.anthropic.claude-sonnet-5-5
 ```
 
-**How Auto-Correction Works:**
+**How Regional Inference Profiles Work:**
 
-The system automatically converts Anthropic model names and direct model IDs to inference profile IDs to prevent `ValidationException` errors from Bedrock. The region prefix is determined by:
-
-1. **`BEDROCK_INFERENCE_REGION`** env var (if set) - explicit user preference
-2. **`AWS_REGION`** env var (e.g., `us-east-1` → `us` prefix) - automatic detection
-3. **Default to `us`** if neither is set
-
-**Configuring Region Prefix:**
-
-To use European inference profiles, add to your `.env`:
-```bash
-BEDROCK_INFERENCE_REGION=eu  # Force EU inference profiles
-```
+LaunchDarkly's Bedrock model catalog includes regional inference profiles (`us.anthropic.*`, `eu.anthropic.*`, `global.anthropic.*`). Each variation's `bedrock-runtime` client automatically connects to the matching AWS geographic partition (`us-east-1` for `us.*`, `eu-central-1` for `eu.*`), and bare model IDs derive their default prefix from `AWS_REGION`.
 
 **Finding Available Inference Profiles:**
 ```bash
