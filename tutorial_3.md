@@ -508,7 +508,7 @@ THEN deploy_claude_opus()
 ELSE keep_current_model()
 ```
 
-Conclusion: Premium price delivered worse results on every metric. Experiment was stopped when positive feedback rate reached significance.
+Conclusion: Premium price delivered worse results on every metric across the planned sample window, confirming the decision to keep the baseline model.
 
 GPT-4o dominates on performance and speed and most likely also on cost.
 
@@ -537,6 +537,8 @@ We encountered some limitations while running these experiments:
 - **Independent experiments:** While random assignment naturally balances security versions across model versions, preventing systematic bias, you cannot analyze interaction effects between security and model choices. If interaction effects are important to your use case, consider running a proper [factorial experiment design](https://en.wikipedia.org/wiki/Factorial_experiment).
 
 - **Statistical confidence:** LaunchDarkly uses [Bayesian statistics](https://launchdarkly.com/docs/home/experimentation/bayesian?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) to calculate confidence, where 90% confidence means there's a 90% probability the true effect is positive. This is not the same as p-value < 0.10 from [frequentist tests](https://en.wikipedia.org/wiki/Frequentist_inference). We set the threshold at 90%, rather than 95%, to balance false positives versus false negatives, though for mission-critical features you should consider raising the confidence threshold to 95%.
+
+- **Stopping discipline and multiple metrics:** Set a planned sample size or run window before starting, rather than checking results repeatedly and stopping the moment a metric crosses 90% probability to beat control. Tracking four or five metrics per experiment also raises the chance that at least one secondary metric crosses 90% by noise alone, which is why `Positive feedback rate` serves as the single primary decision metric while latency, tokens, and cost act as guardrails.
 
 ## Common mistakes you have avoided
 
