@@ -36,7 +36,6 @@ from launchdarkly_ai_server import (
 from opentelemetry import trace
 from opentelemetry.trace import StatusCode as SpanStatusCode
 from dotenv import load_dotenv
-from utils.cost_calculator import calculate_cost
 from utils.logger import log_student, log_debug
 import boto3
 
@@ -402,12 +401,6 @@ class FixedConfigManager:
 
         if usage["total"] > 0:
             log_student(f"{served.key.upper()} TOKENS: {usage['total']} ({usage['input']} in, {usage['output']} out)")
-            cost = calculate_cost(served.model_name, usage["input"], usage["output"])
-            if cost > 0:
-                try:
-                    self._track("ai_cost_per_request", context, track_data, cost)
-                except Exception as e:
-                    log_debug(f"COST TRACKING ERROR: {e}")
 
         return box["result"]
 

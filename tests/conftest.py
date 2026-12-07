@@ -10,7 +10,6 @@ sys.path.insert(0, str(REPO_ROOT))
 
 # Set before the app modules import and load .env, which never overrides existing values
 os.environ["LD_SDK_KEY"] = "sdk-test-key"
-os.environ["LD_API_KEY"] = "api-test-key"
 os.environ["AUTH_METHOD"] = "api-key"
 os.environ["CI_SAFE_MODE"] = ""
 

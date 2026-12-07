@@ -281,6 +281,11 @@ Users give a thumbs up to answers that fully and correctly answer the question, 
             if delay > 0 and i < num_queries - 1:
                 time.sleep(delay)
 
+        try:
+            requests.post(f"{self.api_base_url}/admin/flush", timeout=10)
+        except Exception:
+            pass
+
         print("\n✅ Complete\n")
 
 def main():

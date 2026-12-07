@@ -59,11 +59,12 @@ def test_feedback_is_attributed_to_the_served_variation(monkeypatch):
     assert data["configKey"] == "support-agent"
 
 
-async def test_cost_event_uses_the_served_variation(monkeypatch):
-    events = capture_events(monkeypatch)
+async def test_track_delegates_to_execute_and_track_with_served_variation(monkeypatch):
     support_config = served("support-agent", variation_key="other-paid")
+    seen_kwargs = {}
 
     async def fake_execute_and_track(**kwargs):
+        seen_kwargs.update(kwargs)
         handler_result = await kwargs["handler"](kwargs["config"], kwargs.get("user_input"), {}, {"ldContext": kwargs["user_context"]}, None)
         assert handler_result["output"] == "answer"
         return {"usage": parse_usage(handler_result["usage"]),
@@ -78,10 +79,8 @@ async def test_cost_event_uses_the_served_variation(monkeypatch):
     result = await FixedConfigManager().track(support_config, {"kind": "user", "key": "u1"}, model_call)
 
     assert result == "answer"
-    event, data, value = events[0]
-    assert event == "ai_cost_per_request"
-    assert data["variationKey"] == "other-paid"
-    assert value > 0
+    assert seen_kwargs["config_key"] == "support-agent"
+    assert seen_kwargs["user_context"] == {"kind": "user", "key": "u1"}
 
 
 async def test_sdk_tool_handlers_emit_tool_call_events_and_render_templates(monkeypatch):

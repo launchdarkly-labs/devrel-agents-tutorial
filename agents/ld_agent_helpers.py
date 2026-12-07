@@ -12,7 +12,7 @@ from langchain_core.messages import HumanMessage
 from langchain_core.tools import StructuredTool
 from langgraph.prebuilt import ToolNode, create_react_agent
 from utils.logger import log_student
-from utils.bedrock_helpers import ensure_bedrock_inference_profile
+from utils.bedrock_helpers import ensure_bedrock_inference_profile, resolve_bedrock_client_region
 from langchain_aws import ChatBedrockConverse
 import boto3
 
@@ -45,19 +45,20 @@ _min_call_interval = 1.0  # 1 second between LLM calls
 
 def create_bedrock_chat_model(model_id: str, session: boto3.Session, region: str, **kwargs):
     """
-    Create ChatBedrockConverse model with auto-correction.
+    Create ChatBedrockConverse model with auto-correction and per-variation region routing.
 
-    Auto-corrects direct model IDs to inference profiles.
-    Region from BEDROCK_INFERENCE_REGION env var or AWS_REGION.
+    Auto-corrects direct model IDs to inference profiles and aligns the bedrock-runtime
+    regional endpoint with regional inference profile prefixes (e.g. eu.* -> eu-central-1).
     """
     corrected_model_id = ensure_bedrock_inference_profile(model_id, region)
+    client_region = resolve_bedrock_client_region(corrected_model_id, region)
 
-    log_student(f"BEDROCK: Creating model {corrected_model_id} in region {region}")
+    log_student(f"BEDROCK: Creating model {corrected_model_id} in region {client_region}")
 
     model = ChatBedrockConverse(
-        client=session.client(service_name='bedrock-runtime', region_name=region),
+        client=session.client(service_name='bedrock-runtime', region_name=client_region),
         model_id=corrected_model_id,
-        region_name=region,
+        region_name=client_region,
         **kwargs
     )
 
@@ -86,16 +87,22 @@ def map_provider_to_langchain(provider_name):
     return {'gemini': 'google_genai', 'mistral': 'mistralai'}.get(provider, provider)
 
 
+# Application-level custom parameters that may arrive in model.parameters (e.g. via MCP)
+# and must not be forwarded as kwargs to LangChain chat model constructors.
+_APP_ONLY_PARAMS = {"tools", "max_tool_calls", "max_cost_per_session", "privacy_mode"}
+
+
 def create_chat_model(provider_name: str, model_name: str, config_manager, parameters: dict = None):
     """
     Create the LangChain chat model for a LaunchDarkly AI Config.
 
     Anthropic and Bedrock models go through Bedrock when AUTH_METHOD=sso,
     otherwise through their direct API. Variation model parameters (excluding
-    attached tool schemas) are forwarded to the model constructor.
+    attached tool schemas and app-level custom parameters) are forwarded to
+    the model constructor.
     """
     provider = map_provider_to_langchain(provider_name)
-    model_params = {k: v for k, v in (parameters or {}).items() if k != "tools"}
+    model_params = {k: v for k, v in (parameters or {}).items() if k not in _APP_ONLY_PARAMS}
 
     if provider in ('anthropic', 'bedrock') and os.getenv('AUTH_METHOD', 'api-key').lower() == 'sso':
         return create_bedrock_chat_model(
@@ -201,8 +208,11 @@ def _build_react_agent(config_manager, agent_config, tools: List[Any], tracked_t
     log_student(f"ROUTING: Using {agent_config.provider_name} for {agent_config.model_name}")
 
     max_tool_calls = 5
-    if 'max_tool_calls' in agent_config.custom:
-        max_tool_calls = int(agent_config.custom['max_tool_calls'])
+    raw_max_tool_calls = agent_config.custom.get('max_tool_calls')
+    if raw_max_tool_calls is None:
+        raw_max_tool_calls = agent_config.parameters.get('max_tool_calls')
+    if raw_max_tool_calls is not None:
+        max_tool_calls = int(raw_max_tool_calls)
         log_student(f"EXTRACTED max_tool_calls from LaunchDarkly: {max_tool_calls}")
 
     counter = ToolCallCounter(max_calls=max_tool_calls)
