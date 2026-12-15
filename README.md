@@ -1,6 +1,6 @@
 # Multi-Agent Chatbot with LaunchDarkly AI Configs
 
-Demo application for the [Agent Graphs tutorial](https://docs.launchdarkly.com/tutorials/agent-graphs).
+Demo application for the [Agent Graphs tutorial](https://launchdarkly.com/docs/tutorials/agent-graphs?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_agent_graphs).
 
 ## Quick Start
 
