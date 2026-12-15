@@ -1,6 +1,6 @@
 # Target LangGraph agents and MCP tools with LaunchDarkly AI configs
 
-> Read the published version on [LaunchDarkly Docs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting). _By Scarlett Attensil · Updated December 2026._
+> Read the published version on [LaunchDarkly Docs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2). _By Scarlett Attensil · Updated December 2026._
 
 ## Overview
 
@@ -8,15 +8,15 @@ Here's what nobody tells you about multi-agentic systems: the hard part isn't bu
 
 *Part 2 of 3 of the series: **Chaos to Clarity: Defensible AI Systems That Deliver on Your Goals***
 
-The solution? **LangGraph multi-agent workflows** controlled by **LaunchDarkly Agent management** targeting rules that intelligently route users: paid customers get premium tools and models, free users get cost-efficient alternatives, and EU users get Mistral for enhanced privacy. Use the **[LaunchDarkly hosted MCP server](https://launchdarkly.com/docs/home/getting-started/mcp-hosted?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting)** to set up your variant-targeting matrix in 2 minutes over OAuth directly from your coding assistant.
+The solution? **LangGraph multi-agent workflows** controlled by **LaunchDarkly Agent management** targeting rules that intelligently route users: paid customers get premium tools and models, free users get cost-efficient alternatives, and EU users get Mistral for enhanced privacy. Use the **[LaunchDarkly hosted MCP server](https://launchdarkly.com/docs/home/getting-started/mcp-hosted?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2)** to set up your variant-targeting matrix in 2 minutes over OAuth directly from your coding assistant.
 
 ## What You'll Build Today
 
 In the next 18 minutes, you'll transform your basic multi-agent system with:
 
-- **Business Tiers & MCP Integration**: Free users get internal keyword search, Paid users get premium models with RAG, external research tools and expanded tool call limits, all controlled by [LaunchDarkly Agent management](https://launchdarkly.com/docs/home/agentcontrol?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting)
+- **Business Tiers & MCP Integration**: Free users get internal keyword search, Paid users get premium models with RAG, external research tools and expanded tool call limits, all controlled by [LaunchDarkly Agent management](https://launchdarkly.com/docs/home/agentcontrol?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2)
 - **Geographic Targeting**: EU users automatically get Mistral and Claude models (enhanced privacy), other users get cost-optimized alternatives
-- **Smart Configuration**: Set up complex targeting matrices with [LaunchDarkly segments](https://launchdarkly.com/docs/home/flags/segments?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting) and [targeting rules](https://launchdarkly.com/docs/home/flags/target?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting)
+- **Smart Configuration**: Set up complex targeting matrices with [LaunchDarkly segments](https://launchdarkly.com/docs/home/flags/segments?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2) and [targeting rules](https://launchdarkly.com/docs/home/flags/target?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2)
 
 ## Prerequisites
 
@@ -38,7 +38,7 @@ MISTRAL_API_KEY=your-key       # Get from https://console.mistral.ai/
 
 ### Connect the LaunchDarkly Hosted MCP Server
 
-Connect your coding assistant to the [LaunchDarkly hosted MCP server](https://launchdarkly.com/docs/home/getting-started/mcp-hosted?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting) at `https://mcp.launchdarkly.com/mcp`. It authenticates in your browser with OAuth, issues short-lived two-hour tokens that refresh automatically, enforces your LaunchDarkly member role, and lets you approve write calls directly in your editor.
+Connect your coding assistant to the [LaunchDarkly hosted MCP server](https://launchdarkly.com/docs/home/getting-started/mcp-hosted?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2) at `https://mcp.launchdarkly.com/mcp`. It authenticates in your browser with OAuth, issues short-lived two-hour tokens that refresh automatically, enforces your LaunchDarkly member role, and lets you approve write calls directly in your editor.
 
 **Option 1: Connect from the install page (fastest)**
 
@@ -94,13 +94,13 @@ These tools integrate with your agents via LangGraph while LaunchDarkly controls
 
 ## Step 2: Configure the Targeting Matrix with LaunchDarkly MCP (2 minutes)
 
-Use your coding assistant and the [LaunchDarkly hosted MCP server](https://launchdarkly.com/docs/home/getting-started/mcp-hosted?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting) to provision the entire variant-targeting matrix in one pass. Your coding assistant reads `configs/ai_config_manifest.yaml` in your local clone and calls LaunchDarkly's MCP tools over your OAuth session. Your chat application code stays unchanged.
+Use your coding assistant and the [LaunchDarkly hosted MCP server](https://launchdarkly.com/docs/home/getting-started/mcp-hosted?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2) to provision the entire variant-targeting matrix in one pass. Your coding assistant reads `configs/ai_config_manifest.yaml` in your local clone and calls LaunchDarkly's MCP tools over your OAuth session. Your chat application code stays unchanged.
 
 **What this step provisions**:
 - **3 new tools**: Creates `search_v1` (basic keyword search), `arxiv_search`, and `openalex_search` (MCP research tools), while keeping `search_v2` and `reranking` from Part 1
-- **4 combined user segments** (`eu-free`, `eu-paid`, `other-free`, `other-paid`) with [geographic and tier targeting rules](https://launchdarkly.com/docs/home/flags/segments?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting)
+- **4 combined user segments** (`eu-free`, `eu-paid`, `other-free`, `other-paid`) with [geographic and tier targeting rules](https://launchdarkly.com/docs/home/flags/segments?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2)
 - **7 new config variations**: Adds 2 geographic privacy variations (`basic-security`, `strict-security`) to `security-agent` and 5 regional/tier variations (`eu-free`, `eu-paid`, `other-free`, `other-paid`, `international-standard`) to `support-agent`, each with its own `max_tool_calls` limit
-- **Ordered [targeting rules](https://launchdarkly.com/docs/home/flags/target?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting)** in `production` that route each user segment to its variation while keeping `supervisor-agent` from Part 1 intact
+- **Ordered [targeting rules](https://launchdarkly.com/docs/home/flags/target?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2)** in `production` that route each user segment to its variation while keeping `supervisor-agent` from Part 1 intact
 
 ### Copy and paste this setup prompt
 
@@ -345,12 +345,12 @@ This approach scales beyond tutorials. Whether you're serving 100 users or 100,0
 
 ## Related tutorials
 
-- [Build a LangGraph multi-agent system in 20 minutes with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/agents-langgraph?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting) - Part 1: the multi-agent system this tutorial layers targeting on top of
-- [Prove LangGraph agent ROI with LaunchDarkly A/B experiments](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting) - Part 3: A/B test the targeted variations you just built
-- [Use LaunchDarkly Agent Skills in Claude Code and Cursor](https://launchdarkly.com/docs/tutorials/agent-skills-quickstart?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting) - Generate the agent and targeting configurations from natural-language prompts
-- [Benchmark LangGraph, Strands, OpenAI Agents, and Google ADK on the same agent graph](https://launchdarkly.com/docs/tutorials/agent-graph-experiments?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting) - Compare four orchestrators on latency and token usage over one LaunchDarkly agent graph
-- [Beyond n8n for workflow automation: agent graphs as your universal agent harness](https://launchdarkly.com/docs/tutorials/agent-graphs?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting) - Combine targeting with visual graph topology and per-node monitoring
-- [Evaluate RAG agent answers offline with LLM-as-a-judge in LaunchDarkly](https://launchdarkly.com/docs/tutorials/offline-evals?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_multi-agent-mcp-targeting) - Validate each targeted variation against a reference dataset before rollout
+- [Build a LangGraph multi-agent system in 20 minutes with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/agents-langgraph?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2) - Part 1: the multi-agent system this tutorial layers targeting on top of
+- [Prove LangGraph agent ROI with LaunchDarkly A/B experiments](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2) - Part 3: A/B test the targeted variations you just built
+- [Use LaunchDarkly Agent Skills in Claude Code and Cursor](https://launchdarkly.com/docs/tutorials/agent-skills-quickstart?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2) - Generate the agent and targeting configurations from natural-language prompts
+- [Benchmark LangGraph, Strands, OpenAI Agents, and Google ADK on the same agent graph](https://launchdarkly.com/docs/tutorials/agent-graph-experiments?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2) - Compare four orchestrators on latency and token usage over one LaunchDarkly agent graph
+- [Beyond n8n for workflow automation: agent graphs as your universal agent harness](https://launchdarkly.com/docs/tutorials/agent-graphs?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2) - Combine targeting with visual graph topology and per-node monitoring
+- [Evaluate RAG agent answers offline with LLM-as-a-judge in LaunchDarkly](https://launchdarkly.com/docs/tutorials/offline-evals?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part2) - Validate each targeted variation against a reference dataset before rollout
 
 ---
 *Questions? Issues? Reach out at `aiproduct@launchdarkly.com` or open an issue in the [GitHub repo](https://github.com/launchdarkly-labs/devrel-agents-tutorial).*

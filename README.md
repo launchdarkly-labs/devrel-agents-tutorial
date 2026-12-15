@@ -1,11 +1,11 @@
 # Build a LangGraph multi-agent system in 20 minutes with LaunchDarkly AI configs
 
 > Read the full three-part series and companion tutorials on LaunchDarkly Docs:
-> - **Part 1 (this branch)**: [Build a LangGraph multi-agent system in 20 minutes with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/agents-langgraph?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph)
-> - **Part 2 (`tutorial_2.md`)**: [Target LangGraph agents and MCP tools with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph)
-> - **Part 3 (`tutorial_3.md`)**: [Prove LangGraph agent ROI with LaunchDarkly A/B experiments](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph)
-> - **Agent Graphs (`tutorial/agent-graphs` branch)**: [Beyond n8n for workflow automation: agent graphs as your universal agent harness](https://launchdarkly.com/docs/tutorials/agent-graphs?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph)
-> - **Offline Evals (`feature/offline-evals` branch)**: [Evaluate RAG agent answers offline with LLM-as-a-judge in LaunchDarkly](https://launchdarkly.com/docs/tutorials/offline-evals?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph)
+> - **Part 1 (this branch)**: [Build a LangGraph multi-agent system in 20 minutes with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/agents-langgraph?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1)
+> - **Part 2 (`tutorial_2.md`)**: [Target LangGraph agents and MCP tools with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1)
+> - **Part 3 (`tutorial_3.md`)**: [Prove LangGraph agent ROI with LaunchDarkly A/B experiments](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1)
+> - **Agent Graphs (`tutorial/agent-graphs` branch)**: [Beyond n8n for workflow automation: agent graphs as your universal agent harness](https://launchdarkly.com/docs/tutorials/agent-graphs?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1)
+> - **Offline Evals (`feature/offline-evals` branch)**: [Evaluate RAG agent answers offline with LLM-as-a-judge in LaunchDarkly](https://launchdarkly.com/docs/tutorials/offline-evals?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1)
 
 Build a working multi-agent system with dynamic configuration in 20 minutes using LangGraph multi-agent workflows, RAG search, OpenTelemetry traces, and LaunchDarkly AI configs.
 
@@ -15,13 +15,13 @@ You've been there: your AI chatbot works great in testing, then production hits 
 
 The teams shipping faster? They control AI behavior dynamically instead of hardcoding everything.
 
-This series shows you how to build **LangGraph multi-agent workflows** that get their intelligence from **RAG** search through your business documents. These workflows are enhanced with **MCP tools** for live external data and controlled through **[LaunchDarkly Agent management](https://launchdarkly.com/docs/home/agentcontrol?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph)**, all without needing to deploy code changes.
+This series shows you how to build **LangGraph multi-agent workflows** that get their intelligence from **RAG** search through your business documents. These workflows are enhanced with **MCP tools** for live external data and controlled through **[LaunchDarkly Agent management](https://launchdarkly.com/docs/home/agentcontrol?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1)**, all without needing to deploy code changes.
 
 ## What This Series Covers
 
 - **Part 1** (this guide): Build a working multi-agent system with dynamic configuration in 20 minutes
-- **[Part 2](tutorial_2.md)**: Add segment targeting, MCP tool integration, and regional model routing ([LaunchDarkly Docs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph))
-- **[Part 3](tutorial_3.md)**: Run production A/B experiments to prove model and privacy ROI ([LaunchDarkly Docs](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph))
+- **[Part 2](tutorial_2.md)**: Add segment targeting, MCP tool integration, and regional model routing ([LaunchDarkly Docs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1))
+- **[Part 3](tutorial_3.md)**: Run production A/B experiments to prove model and privacy ROI ([LaunchDarkly Docs](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1))
 
 By the end, you'll have a system that measures its own performance and adapts based on user data instead of guesswork.
 
@@ -39,7 +39,7 @@ In the next 20 minutes, you'll have a LangGraph multi-agent system with:
 You'll need:
 
 - **Python 3.12+** with `uv` package manager ([install uv](https://docs.astral.sh/uv/getting-started/installation/))
-- **LaunchDarkly account** ([sign up for free](https://app.launchdarkly.com/signup?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph))
+- **LaunchDarkly account** ([sign up for free](https://app.launchdarkly.com/signup))
 
 **Choose your AI provider setup:**
 
@@ -70,7 +70,7 @@ cp .env.example .env
 
 First, you need to get your LaunchDarkly SDK key by creating a project:
 
-1. **Sign up for LaunchDarkly** at [app.launchdarkly.com](https://app.launchdarkly.com/signup?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph) (free account).
+1. **Sign up for LaunchDarkly** at [app.launchdarkly.com](https://app.launchdarkly.com/signup) (free account).
 <Note>If you're a brand new user, after signing up for an account, you'll need to verify your email address. You can skip through the new user onboarding flow after that. </Note>
 2. **Find projects on the side bar:**
 
@@ -639,21 +639,21 @@ Every change is instant, measurable, and reversible.
 - LaunchDarkly AI configs control and change AI behavior without requiring deployments
 - Start simple and add complexity as you learn what works
 
-Ready for more? [Continue to Part 2: Target LangGraph agents and MCP tools with LaunchDarkly AI configs →](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph)
+Ready for more? [Continue to Part 2: Target LangGraph agents and MCP tools with LaunchDarkly AI configs →](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1)
 
 ## Related Resources
 
-Explore the **[LaunchDarkly MCP Server](https://launchdarkly.com/docs/home/getting-started/mcp?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph)** - enable AI agents to access feature flag configurations, user segments, AI configs, and experimentation data directly through the Model Context Protocol.
+Explore the **[LaunchDarkly MCP Server](https://launchdarkly.com/docs/home/getting-started/mcp?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1)** - enable AI agents to access feature flag configurations, user segments, AI configs, and experimentation data directly through the Model Context Protocol.
 
 **More from this series and related tutorials:**
 
-- [Target LangGraph agents and MCP tools with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph) - Part 2: Add geo privacy routing, plan tiers, and live ArXiv and OpenAlex research tools
-- [Prove LangGraph agent ROI with LaunchDarkly A/B experiments](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph) - Part 3: A/B test the variations you built here
-- [Use LaunchDarkly Agent Skills in Claude Code and Cursor](https://launchdarkly.com/docs/tutorials/agent-skills-quickstart?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph) - Generate the AI configs in this tutorial from natural-language prompts
-- [Benchmark LangGraph, Strands, OpenAI Agents, and Google ADK on the same agent graph](https://launchdarkly.com/docs/tutorials/agent-graph-experiments?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph) - Compare four orchestrators on latency and token usage over one LaunchDarkly agent graph
-- [Beyond n8n for workflow automation: agent graphs as your universal agent harness](https://launchdarkly.com/docs/tutorials/agent-graphs?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph) - Externalize the topology itself into a visual graph with per-node monitoring
-- [Evaluate RAG agent answers offline with LLM-as-a-judge in LaunchDarkly](https://launchdarkly.com/docs/tutorials/offline-evals?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph) - Add regression tests on the RAG outputs from this system
-- [Run AgentControl offline evaluations in CI](https://launchdarkly.com/docs/tutorials/aic-cicd?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_agents-langgraph) - Gate every pull request on dataset evaluations in GitHub Actions
+- [Target LangGraph agents and MCP tools with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1) - Part 2: Add geo privacy routing, plan tiers, and live ArXiv and OpenAlex research tools
+- [Prove LangGraph agent ROI with LaunchDarkly A/B experiments](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1) - Part 3: A/B test the variations you built here
+- [Use LaunchDarkly Agent Skills in Claude Code and Cursor](https://launchdarkly.com/docs/tutorials/agent-skills-quickstart?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1) - Generate the AI configs in this tutorial from natural-language prompts
+- [Benchmark LangGraph, Strands, OpenAI Agents, and Google ADK on the same agent graph](https://launchdarkly.com/docs/tutorials/agent-graph-experiments?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1) - Compare four orchestrators on latency and token usage over one LaunchDarkly agent graph
+- [Beyond n8n for workflow automation: agent graphs as your universal agent harness](https://launchdarkly.com/docs/tutorials/agent-graphs?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1) - Externalize the topology itself into a visual graph with per-node monitoring
+- [Evaluate RAG agent answers offline with LLM-as-a-judge in LaunchDarkly](https://launchdarkly.com/docs/tutorials/offline-evals?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1) - Add regression tests on the RAG outputs from this system
+- [Run AgentControl offline evaluations in CI](https://launchdarkly.com/docs/tutorials/aic-cicd?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=agent_control&utm_content=devrel_agents_tutorial_part1) - Gate every pull request on dataset evaluations in GitHub Actions
 
 ---
 

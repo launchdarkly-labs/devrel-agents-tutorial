@@ -1,6 +1,6 @@
 # Prove LangGraph agent ROI with LaunchDarkly A/B experiments
 
-> Read the published version on [LaunchDarkly Docs](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi). _Updated December 2026._
+> Read the published version on [LaunchDarkly Docs](https://launchdarkly.com/docs/guides/experimentation/ai-experiments-roi?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3). _Updated December 2026._
 
 ## Overview
 
@@ -24,8 +24,8 @@ You can use this guide in one of two ways:
 If you choose to complete the full tutorial, you need the following prerequisites:
 
 - An active LaunchDarkly project, set up according to the following tutorials:
-    - [Build a LangGraph multi-agent system in 20 minutes with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/agents-langgraph?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi)
-    - [Target LangGraph agents and MCP tools with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi)
+    - [Build a LangGraph multi-agent system in 20 minutes with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/agents-langgraph?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3)
+    - [Target LangGraph agents and MCP tools with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3)
 - Accounts, MCP connection, and API keys configured from Parts 1 and 2:
     - **LaunchDarkly**: Your `multi-agent-chatbot` project and `LD_SDK_KEY` in `.env` from Part 1, plus the **[LaunchDarkly hosted MCP server](https://mcp.launchdarkly.com/mcp)** connected via OAuth in your coding assistant from [Part 2](tutorial_2.md)
     - **OpenAI**: [create an API key at platform.openai.com/api-keys](https://platform.openai.com/api-keys) (`OPENAI_API_KEY`)
@@ -105,7 +105,7 @@ Here is an overview of the second experiment:
 
 This section explains how to configure the metrics needed for your two experiments.
 
-Navigate to **Metrics** in LaunchDarkly and [create two custom metrics](https://launchdarkly.com/docs/home/metrics/create-metrics?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi):
+Navigate to **Metrics** in LaunchDarkly and [create two custom metrics](https://launchdarkly.com/docs/home/metrics/create-metrics?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3):
 
 <table class="fern-table">
   <tr>
@@ -167,7 +167,7 @@ Here is the detailed setup for the total tokens metric:
 
 </Accordion>
 
-In addition to the two custom metrics above, you will use these three [built-in metrics](https://launchdarkly.com/docs/home/metrics/autogen/ai?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi):
+In addition to the two custom metrics above, you will use these three [built-in metrics](https://launchdarkly.com/docs/home/metrics/autogen/ai?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3):
 
 <table class="fern-table">
   <tr>
@@ -200,7 +200,7 @@ Built-in **`AI Cost`** (`$ld:ai:cost:total`) calculates dollar spend per user di
 
 ## Step 2: Create experiment variations
 
-Use your coding assistant and the [LaunchDarkly hosted MCP server](https://launchdarkly.com/docs/home/getting-started/mcp-hosted?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) connected in Part 2 to add the `claude-opus-treatment` variation to `support-agent`:
+Use your coding assistant and the [LaunchDarkly hosted MCP server](https://launchdarkly.com/docs/home/getting-started/mcp-hosted?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) connected in Part 2 to add the `claude-opus-treatment` variation to `support-agent`:
 
 ```text
 Use the LaunchDarkly MCP server to add a new variation to AI config `support-agent` in project `multi-agent-chatbot` (keep all existing variations and targeting rules unchanged, matching `other-paid` on tools, parameters, and instructions so the model is the single variable under test):
@@ -536,7 +536,7 @@ We encountered some limitations while running these experiments:
 
 - **Independent experiments:** While random assignment naturally balances security versions across model versions, preventing systematic bias, you cannot analyze interaction effects between security and model choices. If interaction effects are important to your use case, consider running a proper [factorial experiment design](https://en.wikipedia.org/wiki/Factorial_experiment).
 
-- **Statistical confidence:** LaunchDarkly uses [Bayesian statistics](https://launchdarkly.com/docs/home/experimentation/bayesian?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) to calculate confidence, where 90% confidence means there's a 90% probability the true effect is positive. This is not the same as p-value < 0.10 from [frequentist tests](https://en.wikipedia.org/wiki/Frequentist_inference). We set the threshold at 90%, rather than 95%, to balance false positives versus false negatives, though for mission-critical features you should consider raising the confidence threshold to 95%.
+- **Statistical confidence:** LaunchDarkly uses [Bayesian statistics](https://launchdarkly.com/docs/home/experimentation/bayesian?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) to calculate confidence, where 90% confidence means there's a 90% probability the true effect is positive. This is not the same as p-value < 0.10 from [frequentist tests](https://en.wikipedia.org/wiki/Frequentist_inference). We set the threshold at 90%, rather than 95%, to balance false positives versus false negatives, though for mission-critical features you should consider raising the confidence threshold to 95%.
 
 - **Stopping discipline and multiple metrics:** Set a planned sample size or run window before starting, rather than checking results repeatedly and stopping the moment a metric crosses 90% probability to beat control. Tracking four or five metrics per experiment also raises the chance that at least one secondary metric crosses 90% by noise alone, which is why `Positive feedback rate` serves as the single primary decision metric while latency, tokens, and cost act as guardrails.
 
@@ -635,11 +635,11 @@ These ideas work with all of the experiment suggestions we listed above:
 - Target by plan/tier, geo, device, or org using config targeting rules and percentage rollouts.
 - Keep variations narrow, one change per experiment, to avoid confounding. Reserve "bundle" tests for tool‑stack comparisons.
 
-Require statistical evidence before shipping configuration changes. Pair each variation with clear success metrics, then A/B test prompt or tool adjustments and use confidence intervals to confirm improvements. When you introduce the new code paths above, protect them behind feature flags so you can run sequential tests, [multi-armed bandits](https://launchdarkly.com/docs/home/multi-armed-bandits?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) for faster convergence, or change your [experiment design](https://launchdarkly.com/docs/guides/experimentation/designing-experiments?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) to understand how prompts, tools, and safety levers interact.
+Require statistical evidence before shipping configuration changes. Pair each variation with clear success metrics, then A/B test prompt or tool adjustments and use confidence intervals to confirm improvements. When you introduce the new code paths above, protect them behind feature flags so you can run sequential tests, [multi-armed bandits](https://launchdarkly.com/docs/home/multi-armed-bandits?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) for faster convergence, or change your [experiment design](https://launchdarkly.com/docs/guides/experimentation/designing-experiments?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) to understand how prompts, tools, and safety levers interact.
 
 ## Conclusion: From chaos to clarity
 
-Across this three-part series, you've transformed from hardcoded AI configurations to a scientifically rigorous, data-driven optimization engine. [Part 1](https://launchdarkly.com/docs/tutorials/agents-langgraph?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) established your foundation with a dynamic multi-agent [LangGraph](https://langchain-ai.github.io/langgraph/) system controlled by [LaunchDarkly Agent management](https://launchdarkly.com/docs/home/agentcontrol?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi), eliminating the need for code deployments when adjusting AI behavior. [Part 2](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) added sophisticated targeting with geographic privacy rules, user segmentation by plan tiers, and [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) tool integration for real academic research capabilities. This guide, Part 3, completed your journey with statistical experimentation that proves ROI and guides optimization decisions with mathematical confidence rather than intuition.
+Across this three-part series, you've transformed from hardcoded AI configurations to a scientifically rigorous, data-driven optimization engine. [Part 1](https://launchdarkly.com/docs/tutorials/agents-langgraph?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) established your foundation with a dynamic multi-agent [LangGraph](https://langchain-ai.github.io/langgraph/) system controlled by [LaunchDarkly Agent management](https://launchdarkly.com/docs/home/agentcontrol?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3), eliminating the need for code deployments when adjusting AI behavior. [Part 2](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) added sophisticated targeting with geographic privacy rules, user segmentation by plan tiers, and [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) tool integration for real academic research capabilities. This guide, Part 3, completed your journey with statistical experimentation that proves ROI and guides optimization decisions with mathematical confidence rather than intuition.
 
 You now possess a defensible AI system that adapts to changing requirements, scales across user segments, and continuously improves through measured experimentation. Your stakeholders receive concrete evidence for AI investments, your engineering team deploys features with statistical backing, and your users benefit from optimized experiences driven by real data rather than assumptions. The chaos of ad-hoc AI development has given way to clarity through systematic, scientific product development.
 
@@ -647,15 +647,15 @@ You now possess a defensible AI system that adapts to changing requirements, sca
 >
 > Your 14-day trial begins as soon as you sign up. Get started in minutes using the in-app Quickstart. You'll discover how easy it is to release, monitor, and optimize your software.
 >
-> Want to try it out? [Start a trial](https://app.launchdarkly.com/signup?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi).
+> Want to try it out? [Start a trial](https://app.launchdarkly.com/signup).
 
 ## Related tutorials
 
-- [Build a LangGraph multi-agent system in 20 minutes with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/agents-langgraph?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) - Part 1 of this series: build the agent system that the experiments here measure
-- [Target LangGraph agents and MCP tools with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) - Part 2: add user, geo, and tier targeting before experimenting on it
-- [Benchmark LangGraph, Strands, OpenAI Agents, and Google ADK on the same agent graph](https://launchdarkly.com/docs/tutorials/agent-graph-experiments?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) - Compare four orchestrators on latency and token usage over one LaunchDarkly agent graph
-- [Beyond n8n for workflow automation: agent graphs as your universal agent harness](https://launchdarkly.com/docs/tutorials/agent-graphs?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) - Externalize the multi-agent topology with visual graph builder and per-node metrics
-- [Evaluate RAG agent answers offline with LLM-as-a-judge in LaunchDarkly](https://launchdarkly.com/docs/tutorials/offline-evals?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) - Lock in an offline baseline before running A/B tests
-- [Run AgentControl offline evaluations in CI](https://launchdarkly.com/docs/tutorials/aic-cicd?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) - Gate prompt and retriever changes on pull requests before starting live experiments
-- [Evaluate LLM code generation with LLM-as-judge evaluators](https://launchdarkly.com/docs/tutorials/custom-evals-claude-code?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) - Build custom judges to produce the quality metrics your experiments compare
-- [When to add online evals](https://launchdarkly.com/docs/tutorials/when-to-add-online-evals?utm_source=github&utm_medium=referral&utm_campaign=devrel_fy27&utm_content=scarlett_ai-experiments-roi) - Surface the metrics experiments measure with judge-based scoring on live traffic
+- [Build a LangGraph multi-agent system in 20 minutes with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/agents-langgraph?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) - Part 1 of this series: build the agent system that the experiments here measure
+- [Target LangGraph agents and MCP tools with LaunchDarkly AI configs](https://launchdarkly.com/docs/tutorials/multi-agent-mcp-targeting?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) - Part 2: add user, geo, and tier targeting before experimenting on it
+- [Benchmark LangGraph, Strands, OpenAI Agents, and Google ADK on the same agent graph](https://launchdarkly.com/docs/tutorials/agent-graph-experiments?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) - Compare four orchestrators on latency and token usage over one LaunchDarkly agent graph
+- [Beyond n8n for workflow automation: agent graphs as your universal agent harness](https://launchdarkly.com/docs/tutorials/agent-graphs?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) - Externalize the multi-agent topology with visual graph builder and per-node metrics
+- [Evaluate RAG agent answers offline with LLM-as-a-judge in LaunchDarkly](https://launchdarkly.com/docs/tutorials/offline-evals?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) - Lock in an offline baseline before running A/B tests
+- [Run AgentControl offline evaluations in CI](https://launchdarkly.com/docs/tutorials/aic-cicd?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) - Gate prompt and retriever changes on pull requests before starting live experiments
+- [Evaluate LLM code generation with LLM-as-judge evaluators](https://launchdarkly.com/docs/tutorials/custom-evals-claude-code?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) - Build custom judges to produce the quality metrics your experiments compare
+- [When to add online evals](https://launchdarkly.com/docs/tutorials/when-to-add-online-evals?utm_source=github&utm_medium=sample_repo&utm_campaign=devrel&utm_term=experimentation&utm_content=devrel_agents_tutorial_part3) - Surface the metrics experiments measure with judge-based scoring on live traffic
